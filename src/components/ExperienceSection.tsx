@@ -20,9 +20,9 @@ const experiences = [
     period: "May 2026 – Present",
     bullets: [
       "Architected and developed a company-wide platform for visualizing, configuring, and managing aerospace vehicle architectures, reducing production engineering workflow time by 86%, from 14 hours to 2 hours.",
-      "Built an interactive graph-based interface with TypeScript, React, and React Flow and designed a PostgreSQL-backed service layer using Prisma.",
-      "Containerized and deployed the application with Docker, Next.js, and Nginx, using GitLab CI/CD and webhooks to automate build and deployment workflows.",
-      "Developed Python integration pipelines that ingest and transform engineering data from CAD systems and internal APIs.",
+      "Built an interactive interface with Next.js, TypeScript, and React Flow; designed a PostgreSQL and Prisma service layer plus Python pipelines for CAD and internal API data.",
+      "Developed core capabilities for a modular enterprise application platform that lets teams create reusable modules, including a Django authentication flow with Microsoft Entra ID SSO for a government-cloud environment.",
+      "Developed an API module with API-key generation for service-to-service integrations and deployed replicated Docker workloads to an EC2-backed Amazon EKS cluster through GitLab CI/CD.",
     ],
   },
   {
