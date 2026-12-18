@@ -62,6 +62,188 @@ export interface Project {
 
 const projects: Project[] = [
   {
+    slug: "troxler-calibration-platform",
+    title: "Troxler Calibration Platform",
+    description:
+      "A spectrum-calibration platform for generating, importing, comparing, and analyzing 512-channel gauge signals.",
+    longDescription:
+      "I partnered with Troxler stakeholders to design a fault-tolerant AWS architecture and built the calibration workflow as a React and TypeScript signal-drift explorer backed by FastAPI, PostgreSQL, and pgvector. The prototype generates and imports batches of 512-channel spectra, overlays signals for comparison, and reproduces pass/fail scenarios. The proposed cloud design separates synchronous API traffic from retryable analysis jobs using API Gateway, Lambda, S3, SQS, and Amazon RDS.",
+    categories: ["Full Stack"],
+    stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "pgvector", "AWS"],
+    image: project2,
+    featured: true,
+    role: "Full-stack engineer & cloud architect",
+    timeline: "2026",
+    highlights: [
+      "Designed a fault-tolerant AWS architecture with idempotent job submission and retryable workers",
+      "Built a React and TypeScript signal-drift explorer with a FastAPI service for 512-channel spectra",
+      "Modeled gauges, measurements, calibration references, and signal captures in PostgreSQL",
+      "Stored spectra as pgvector embeddings and flagged signals outside a ±5% scale threshold",
+    ],
+    caseStudy: {
+      context:
+        "Troxler's calibration workflow needs engineers to compare high-dimensional gauge spectra, reproduce known drift conditions, and evaluate whether a signal remains inside an acceptable scale range. I designed the target cloud architecture with stakeholders and built a working prototype that makes those comparisons repeatable and inspectable.",
+      constraints: [
+        "Each measurement contains 512 channels, so the interface has to compare dense signals without hiding meaningful drift.",
+        "Calibration analysis can outlive an HTTP request and must be retryable without creating duplicate jobs or results.",
+        "Gauge configuration, calibration references, raw captures, and derived measurements need a schema that can evolve independently.",
+        "The AWS design had to tolerate worker failures while keeping uploaded spectra and job state durable.",
+      ],
+      decisions: [
+        {
+          decision: "Separate interactive exploration from asynchronous calibration work",
+          why: "React and FastAPI keep the analysis loop responsive, while the proposed S3 and SQS path gives longer-running jobs durable inputs and retryable execution.",
+          tradeoff: "The split introduces job state and idempotency concerns that a synchronous request would not have.",
+        },
+        {
+          decision: "Store spectra as 512-dimensional pgvector embeddings",
+          why: "Keeping each spectrum as a queryable vector makes comparisons and future similarity analysis part of the data model instead of a separate file-processing step.",
+          tradeoff: "Vector thresholds still require domain calibration and should not replace traceable channel-level inspection.",
+        },
+        {
+          decision: "Model gauges, measurements, references, and captures separately in PostgreSQL",
+          why: "The schema preserves the relationship between a physical gauge, its calibration history, and every signal used to reach a result.",
+          tradeoff: "The normalized model requires more deliberate joins than storing a complete calibration run as one document.",
+        },
+        {
+          decision: "Use reproducible pass/fail scenarios in the signal explorer",
+          why: "Engineers can validate the same drift condition repeatedly and inspect overlays rather than trusting an opaque classification.",
+          tradeoff: "Scenario fixtures have to be versioned alongside changes to the analysis rules.",
+        },
+      ],
+      results: [
+        { metric: "Signal width", value: "512 channels", note: "generated, imported, and visualized in batches" },
+        { metric: "Scale check", value: "±5%", note: "vector analysis threshold" },
+        { metric: "Data model", value: "PostgreSQL + pgvector", note: "calibration records and spectral embeddings" },
+        { metric: "Cloud design", value: "Fault-tolerant", note: "durable inputs, idempotent submission, retryable workers" },
+      ],
+      nextTime:
+        "The next iteration would validate the AWS design under production-shaped workloads, add calibration-rule versioning, and measure how vector thresholds behave across a larger set of labeled spectra.",
+      architecture: {
+        tiers: [
+          {
+            label: "Interface",
+            nodes: [{ name: "React + TypeScript explorer", detail: "signal overlays · scenario controls · pass/fail review" }],
+          },
+          {
+            label: "Application",
+            nodes: [{ name: "FastAPI service", detail: "spectrum generation · imports · analysis orchestration" }],
+          },
+          {
+            label: "Data",
+            nodes: [
+              { name: "PostgreSQL", detail: "gauges · measurements · references · captures" },
+              { name: "pgvector", detail: "512-channel spectral embeddings" },
+            ],
+          },
+          {
+            label: "Proposed AWS architecture",
+            nodes: [
+              { name: "API Gateway + Lambda", detail: "synchronous API boundary" },
+              { name: "S3 + SQS", detail: "durable inputs · queued analysis" },
+              { name: "Amazon RDS", detail: "managed relational state" },
+            ],
+          },
+        ],
+        notes: [
+          "The portfolio distinguishes the implemented prototype from the proposed AWS deployment architecture.",
+          "Idempotent submission and worker retries prevent duplicate calibration jobs during transient failures.",
+        ],
+      },
+    },
+  },
+  {
+    slug: "distributed-key-value-query-engine",
+    title: "Distributed Key-Value Query Engine",
+    description:
+      "A sharded C++ query engine built for concurrent lookups, live partition refreshes, bounded memory, and replica failover.",
+    longDescription:
+      "I built the C++20 data plane and Python request layer for a distributed key-value query engine. The in-memory engine publishes partition refreshes atomically and uses epoch-based reclamation so concurrent readers never observe partial state. Above it, a version-scoped TTL/LRU cache, request coalescing, bounded admission, and replica failover protect the service from hot keys, duplicate work, and unhealthy replicas.",
+    categories: ["Full Stack"],
+    stack: ["C++20", "Python", "HTTP", "FlatBuffers", "Protobuf", "Concurrency"],
+    image: project1,
+    featured: true,
+    role: "Systems & backend engineer",
+    timeline: "2026",
+    highlights: [
+      "Sharded an in-memory C++ key-value engine and atomically published partition refreshes",
+      "Used epoch-based reclamation to serve concurrent readers without duplicating the full dataset",
+      "Implemented version-scoped TTL/LRU caching, request coalescing, bounded admission, and replica failover",
+      "Reduced peak sampled RSS from 91.1 to 77.3 MiB while validating 130M+ concurrent lookups with zero observed errors",
+    ],
+    caseStudy: {
+      context:
+        "The engine needed to serve high-volume, versioned key lookups while partitions refreshed in the background. A refresh could not block every reader, expose partially updated state, or temporarily duplicate the full dataset in memory.",
+      constraints: [
+        "Concurrent readers must observe either the old partition or the new partition, never an intermediate state.",
+        "Reclaiming retired tables too early risks use-after-free; reclaiming too late erases the memory advantage of partitioned refreshes.",
+        "Hot keys and duplicate requests can overwhelm the request layer even when the in-process lookup itself is fast.",
+        "Replica failures need bounded retries and cooldown behavior rather than unbounded retry storms.",
+      ],
+      decisions: [
+        {
+          decision: "Publish refreshed partitions atomically instead of replacing one whole-table snapshot",
+          why: "Readers switch cleanly between immutable versions while updates touch only the affected shard.",
+          tradeoff: "Partition ownership, version tracking, and publication order become explicit concurrency concerns.",
+        },
+        {
+          decision: "Use epoch-based reclamation for retired partition tables",
+          why: "Readers stay lock-light while the engine delays reclamation until no active epoch can still reference the old table.",
+          tradeoff: "A stalled reader can delay reclamation, so epoch progress and memory retention need telemetry.",
+        },
+        {
+          decision: "Scope TTL/LRU cache entries to the data version",
+          why: "A refreshed partition cannot accidentally reuse a value cached from an older snapshot.",
+          tradeoff: "Version changes reduce cache reuse and can create short-lived churn after publication.",
+        },
+        {
+          decision: "Coalesce in-flight requests and bound admission before replica routing",
+          why: "Only one lookup executes for the same hot key, while limits keep bursts from exhausting workers or unhealthy replicas.",
+          tradeoff: "Backpressure improves stability but requires callers to handle explicit overload responses.",
+        },
+      ],
+      results: [
+        { metric: "Peak sampled RSS", value: "77.3 MiB", note: "down from 91.1 MiB" },
+        { metric: "Memory reduction", value: "15.1%", note: "partitioned refresh benchmark" },
+        { metric: "Validated lookups", value: "130M+", note: "concurrent benchmark" },
+        { metric: "Observed errors", value: "0", note: "during the validated lookup run" },
+      ],
+      nextTime:
+        "The next iteration would add production tracing across cache, admission, replica routing, and epoch reclamation so latency spikes and retained memory can be attributed to one stage immediately.",
+      architecture: {
+        tiers: [
+          {
+            label: "Request layer",
+            nodes: [
+              { name: "HTTP API", detail: "versioned requests · bounded admission" },
+              { name: "TTL/LRU cache", detail: "version-scoped entries · hot-key reuse" },
+              { name: "In-flight coalescing", detail: "deduplicates concurrent misses" },
+            ],
+          },
+          {
+            label: "Routing",
+            nodes: [{ name: "Replica pool", detail: "round-robin routing · retries · cooldown · failover" }],
+          },
+          {
+            label: "C++ data plane",
+            nodes: [
+              { name: "Sharded lookup engine", detail: "immutable partition tables" },
+              { name: "Atomic publication", detail: "old-or-new visibility" },
+              { name: "Epoch reclamation", detail: "safe retirement without whole-dataset duplication" },
+            ],
+          },
+          {
+            label: "Wire formats",
+            nodes: [
+              { name: "FlatBuffers", detail: "compact lookup data" },
+              { name: "Protobuf", detail: "service messages" },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: "trybl",
     title: "Trybl Discovery Service",
     description:
@@ -425,21 +607,6 @@ const projects: Project[] = [
       "Designed for consistent operation in a lab-testing environment",
       "Integrated embedded control with a physical dispensing mechanism",
     ],
-  },
-  {
-    slug: "distributed-systems-project",
-    title: "Distributed Systems Project",
-    description:
-      "An in-progress project exploring the design and implementation of distributed systems.",
-    longDescription:
-      "An active distributed systems project. Architecture, implementation details, and results will be added as the project develops.",
-    categories: ["Full Stack"],
-    stack: ["Distributed Systems"],
-    image: project1,
-    role: "Developer",
-    timeline: "In progress",
-    status: "In progress",
-    highlights: ["Project currently in development", "More technical details coming soon"],
   },
   {
     slug: "full-stack-iot-project",
