@@ -609,19 +609,102 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "full-stack-iot-project",
-    title: "Full-Stack IoT Project",
+    slug: "ai-desk-assistant",
+    title: "AI Desk Assistant",
     description:
-      "An in-progress IoT project connecting physical devices to a full-stack software experience.",
+      "A physical AI companion with voice, vision, task memory, timers, presence sensing, and servo control.",
     longDescription:
-      "An active full-stack IoT project spanning connected hardware and application software. More details will be added as the system develops.",
+      "I built a full-stack IoT desk assistant around a StackChan robot, native ESP-IDF firmware, and a Raspberry Pi backend. The robot uses a FastAPI service and authenticated device messaging to coordinate touch, display, microphone, speaker, camera, PIR motion, and servo hardware. OpenAI handles voice and requested image understanding, while an in-process MCP server exposes bounded tools for timers, persistent tasks, focus sessions, desk-light control, camera movement, and live motion status.",
     categories: ["Full Stack", "Embedded Systems"],
-    stack: ["IoT", "Full-Stack Development", "Embedded Systems"],
+    stack: ["Python", "FastAPI", "Raspberry Pi", "ESP-IDF", "C", "WebSockets", "OpenAI", "MCP"],
     image: project2,
-    role: "Full-stack & embedded developer",
-    timeline: "In progress",
+    role: "Full-stack & embedded systems engineer",
+    timeline: "2026 — Present",
     status: "In progress",
-    highlights: ["Project currently in development", "Connects an embedded device with a full-stack application"],
+    highlights: [
+      "Built the end-to-end voice loop across native ESP-IDF firmware, a Raspberry Pi backend, and OpenAI",
+      "Validated device messaging, touch/display, microphone/speaker playback, encrypted audio echo, and repeated cloud voice exchanges on hardware",
+      "Added MCP tools for timers, persistent tasks, focus sessions, desk-light control, camera operations, and PIR motion status",
+      "Designed bounded companion behavior with quiet hours, cooldowns, cancellation, motion limits, and explicit camera or microphone activation",
+    ],
+    repoUrl: "https://github.com/ajbull04/ECE-COMPSCI-655/tree/main/final_project",
+    caseStudy: {
+      context:
+        "The goal was to turn a StackChan robot into a useful desk companion instead of a thin voice-demo wrapper. The system has to coordinate real sensors and actuators, preserve state across conversations, and expose useful actions without allowing cloud latency or model output to directly control hardware.",
+      constraints: [
+        "The ESP32-S3 owns real-time display, touch, audio, camera, PIR, and servo behavior while a Raspberry Pi owns application state and cloud integration.",
+        "Microphone, speaker, camera, and head movement share limited device resources and must not execute conflicting work concurrently.",
+        "Network and cloud calls can fail or arrive late, so device commands require authentication, acknowledgment, deadlines, and explicit failure states.",
+        "Camera, microphone, and motion features need privacy and safety limits: no automatic recording, identity recognition, continuous tracking, or unbounded movement.",
+      ],
+      decisions: [
+        {
+          decision: "Split native device firmware from the Raspberry Pi application backend",
+          why: "ESP-IDF keeps timing-sensitive hardware behavior local, while Python and FastAPI provide a safer environment for persistence, orchestration, and cloud APIs.",
+          tradeoff: "The split creates a distributed system inside the robot, so protocol compatibility and device state have to be managed explicitly.",
+        },
+        {
+          decision: "Require authenticated commands and physical acknowledgments",
+          why: "A command is not treated as complete until the robot reports its result, preventing the backend from claiming a face, servo, or audio action that never happened.",
+          tradeoff: "Acknowledgment tracking adds state, timeouts, and reconnect behavior to otherwise simple device calls.",
+        },
+        {
+          decision: "Expose assistant actions through a constrained MCP tool layer",
+          why: "Timers, task memory, lamp control, camera requests, and motion reads remain typed operations with validation instead of arbitrary model-generated device instructions.",
+          tradeoff: "Every new capability needs a deliberately designed schema, policy, and failure path before the assistant can use it.",
+        },
+        {
+          decision: "Keep initiative bounded by local policy",
+          why: "Quiet hours, focus state, dismissal, cooldowns, recent engagement, and hardware freshness determine whether the companion may react or speak before any cloud generation begins.",
+          tradeoff: "The assistant is intentionally less spontaneous, but its behavior is more predictable and respectful of the user.",
+        },
+      ],
+      results: [
+        { metric: "Voice loop", value: "Hardware validated", note: "touch · microphone · cloud response · speaker" },
+        { metric: "Physical actions", value: "Timers + lamp + PIR", note: "tested through the mounted robot hardware" },
+        { metric: "Task memory", value: "Persistent", note: "SQLite-backed MCP tools with active and completed state" },
+        { metric: "Device protocol", value: "Authenticated + acknowledged", note: "bounded commands, heartbeats, and explicit results" },
+      ],
+      nextTime:
+        "The next iteration would complete staged camera and companion-motion verification, add automatic service recovery on the Pi, and instrument end-to-end latency across speech, tool execution, hardware acknowledgment, and playback.",
+      architecture: {
+        tiers: [
+          {
+            label: "Physical interface",
+            nodes: [
+              { name: "StackChan", detail: "touch · display · microphone · speaker · camera · head servos" },
+              { name: "External hardware", detail: "PIR presence sensor · desk-light servo" },
+            ],
+          },
+          {
+            label: "Native firmware",
+            nodes: [
+              { name: "ESP-IDF on ESP32-S3", detail: "device state · audio ownership · display · sensors · actuators" },
+              { name: "Authenticated device protocol", detail: "events · commands · acknowledgments · heartbeat" },
+            ],
+          },
+          {
+            label: "Raspberry Pi backend",
+            nodes: [
+              { name: "FastAPI", detail: "device registry · orchestration · HTTPS and WebSocket endpoints" },
+              { name: "Persistent state", detail: "tasks · timers · companion settings · cooldowns" },
+              { name: "MCP server", detail: "validated assistant tools for software and hardware actions" },
+            ],
+          },
+          {
+            label: "AI services",
+            nodes: [
+              { name: "OpenAI voice", detail: "speech interaction and tool selection" },
+              { name: "Requested vision", detail: "fresh snapshots with structured, bounded results" },
+            ],
+          },
+        ],
+        notes: [
+          "Direct interaction remains push-to-talk; camera and microphone data are not collected automatically.",
+          "The project distinguishes hardware-validated paths from camera and companion behaviors still awaiting staged physical verification.",
+        ],
+      },
+    },
   },
   {
     slug: "java-computer-game",
