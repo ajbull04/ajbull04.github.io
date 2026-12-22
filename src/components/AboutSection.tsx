@@ -4,19 +4,19 @@ import SectionHeading from "@/components/SectionHeading";
 const toolkit = [
   {
     label: "Languages",
-    items: "Java · Python · C / C++ · TypeScript · JavaScript · Ruby · Assembly · SQL",
+    items: "Python · C / C++ · TypeScript / JavaScript · Java · SQL · Go · Bash",
   },
   {
-    label: "Frameworks & runtimes",
-    items: "React · Next.js · Node.js · React Native · Django · FastAPI · Flask · Express · Rails · Vue",
+    label: "Applications",
+    items: "React · Next.js · React Native · Node.js · Django · FastAPI · Express",
   },
   {
-    label: "Tools & data",
-    items: "Git · Docker · Kubernetes · Nomad · PostgreSQL · MongoDB · Prisma · Supabase · Vercel · Nginx · Vite",
+    label: "Cloud, systems & data",
+    items: "AWS · Docker · Kubernetes · PostgreSQL · Prisma · pgvector · FlatBuffers · Protobuf",
   },
   {
-    label: "Close to the metal",
-    items: "Zephyr RTOS · nRF SDK · BLE · I²C / SPI · Verilog · FPGA · MIPS",
+    label: "Embedded & hardware",
+    items: "ESP-IDF · Zephyr RTOS · nRF SDK · BLE · I²C / SPI · Verilog · FPGA",
   },
 ];
 
