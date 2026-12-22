@@ -1,6 +1,4 @@
 import project3 from "@/assets/project-3.jpg";
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
 import TryblImage from "@/assets/Trybl.png";
 import PublisherAccountingSystemImage from "@/assets/Hypothetical.png";
 import dukeHubLiteCover from "@/assets/project-media/dukehub-lite-cover.png";
@@ -21,6 +19,9 @@ import aiDeskAssistantArchitecture from "@/assets/project-media/ai-desk-assistan
 import aiDeskAssistantVoiceTask from "@/assets/project-media/ai-desk-assistant-voice-task.png";
 import aiDeskAssistantFocus from "@/assets/project-media/ai-desk-assistant-focus.png";
 import aiDeskAssistantArrival from "@/assets/project-media/ai-desk-assistant-arrival.mp4";
+import troxlerInputSpectra from "@/assets/project-media/troxler-input-spectra.png";
+import troxlerDriftAssessment from "@/assets/project-media/troxler-drift-assessment.png";
+import troxlerIntervalResults from "@/assets/project-media/troxler-interval-results.png";
 
 export const PROJECT_CATEGORIES = ["Full Stack", "Embedded Systems", "Mobile"] as const;
 
@@ -78,7 +79,8 @@ const projects: Project[] = [
       "I partnered with Troxler stakeholders to design a fault-tolerant AWS architecture and built the calibration workflow as a React and TypeScript signal-drift explorer backed by FastAPI, PostgreSQL, and pgvector. The prototype generates and imports batches of 512-channel spectra, overlays signals for comparison, and reproduces pass/fail scenarios. The proposed cloud design separates synchronous API traffic from retryable analysis jobs using API Gateway, Lambda, S3, SQS, and Amazon RDS.",
     categories: ["Full Stack"],
     stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "pgvector", "AWS"],
-    image: project2,
+    image: troxlerInputSpectra,
+    imageFit: "contain",
     featured: true,
     role: "Full-stack engineer & cloud architect",
     timeline: "2026",
@@ -87,6 +89,20 @@ const projects: Project[] = [
       "Built a React and TypeScript signal-drift explorer with a FastAPI service for 512-channel spectra",
       "Modeled gauges, measurements, calibration references, and signal captures in PostgreSQL",
       "Stored spectra as pgvector embeddings and flagged signals outside a ±5% scale threshold",
+    ],
+    images: [
+      {
+        src: troxlerDriftAssessment,
+        alt: "Drift assessment chart with intervals 14 and 15 above the five-percent threshold",
+        caption:
+          "A synthetic noisy-drift batch compares each spectrum with its peer baseline and flags the two intervals outside the ±5% threshold.",
+      },
+      {
+        src: troxlerIntervalResults,
+        alt: "Per-interval drift analysis table with scale factors and flagged results",
+        caption:
+          "The results table exposes each interval's fitted scale factor, signed change, peer count, and threshold status.",
+      },
     ],
     caseStudy: {
       context:
