@@ -13,6 +13,14 @@ import roboticGolfArmVideo from "@/assets/project-media/robotic-golf-arm.mp4";
 import pupDemoOne from "@/assets/project-media/pup-demo-1.mp4";
 import pupDemoTwo from "@/assets/project-media/pup-demo-2.mp4";
 import dinosaurRobotVideo from "@/assets/project-media/dinosaur-robot.mp4";
+import distributedEngineCover from "@/assets/project-media/distributed-engine-partitioned-replacement.png";
+import distributedEngineReaderSafety from "@/assets/project-media/distributed-engine-reader-safety.png";
+import distributedEngineResults from "@/assets/project-media/distributed-engine-results.png";
+import aiDeskAssistantCover from "@/assets/project-media/ai-desk-assistant-cover.png";
+import aiDeskAssistantArchitecture from "@/assets/project-media/ai-desk-assistant-architecture.png";
+import aiDeskAssistantVoiceTask from "@/assets/project-media/ai-desk-assistant-voice-task.png";
+import aiDeskAssistantFocus from "@/assets/project-media/ai-desk-assistant-focus.png";
+import aiDeskAssistantArrival from "@/assets/project-media/ai-desk-assistant-arrival.mp4";
 
 export const PROJECT_CATEGORIES = ["Full Stack", "Embedded Systems", "Mobile"] as const;
 
@@ -161,7 +169,8 @@ const projects: Project[] = [
       "I built the C++20 data plane and Python request layer for a distributed key-value query engine. The in-memory engine publishes partition refreshes atomically and uses epoch-based reclamation so concurrent readers never observe partial state. Above it, a version-scoped TTL/LRU cache, request coalescing, bounded admission, and replica failover protect the service from hot keys, duplicate work, and unhealthy replicas.",
     categories: ["Full Stack"],
     stack: ["C++20", "Python", "HTTP", "FlatBuffers", "Protobuf", "Concurrency"],
-    image: project1,
+    image: distributedEngineCover,
+    imageFit: "contain",
     featured: true,
     role: "Systems & backend engineer",
     timeline: "2026",
@@ -170,6 +179,20 @@ const projects: Project[] = [
       "Used epoch-based reclamation to serve concurrent readers without duplicating the full dataset",
       "Implemented version-scoped TTL/LRU caching, request coalescing, bounded admission, and replica failover",
       "Reduced peak sampled RSS from 91.1 to 77.3 MiB while validating 130M+ concurrent lookups with zero observed errors",
+    ],
+    images: [
+      {
+        src: distributedEngineReaderSafety,
+        alt: "Reader safety sequence during an atomic partition replacement",
+        caption:
+          "A reader guard keeps the old record alive while new lookups move to the refreshed partition.",
+      },
+      {
+        src: distributedEngineResults,
+        alt: "Benchmark results comparing whole-table and partitioned updates",
+        caption:
+          "Five-run medians: partitioned refresh reduced peak sampled RSS from 91.1 to 77.3 MiB with no incorrect records in 130 million lookups.",
+      },
     ],
     caseStudy: {
       context:
@@ -617,7 +640,9 @@ const projects: Project[] = [
       "I built a full-stack IoT desk assistant around a StackChan robot, native ESP-IDF firmware, and a Raspberry Pi backend. The robot uses a FastAPI service and authenticated device messaging to coordinate touch, display, microphone, speaker, camera, PIR motion, and servo hardware. OpenAI handles voice and requested image understanding, while an in-process MCP server exposes bounded tools for timers, persistent tasks, focus sessions, desk-light control, camera movement, and live motion status.",
     categories: ["Full Stack", "Embedded Systems"],
     stack: ["Python", "FastAPI", "Raspberry Pi", "ESP-IDF", "C", "WebSockets", "OpenAI", "MCP"],
-    image: project2,
+    image: aiDeskAssistantCover,
+    imageFit: "contain",
+    coverVideo: aiDeskAssistantArrival,
     role: "Full-stack & embedded systems engineer",
     timeline: "2026 — Present",
     status: "In progress",
@@ -626,6 +651,26 @@ const projects: Project[] = [
       "Validated device messaging, touch/display, microphone/speaker playback, encrypted audio echo, and repeated cloud voice exchanges on hardware",
       "Added MCP tools for timers, persistent tasks, focus sessions, desk-light control, camera operations, and PIR motion status",
       "Designed bounded companion behavior with quiet hours, cooldowns, cancellation, motion limits, and explicit camera or microphone activation",
+    ],
+    images: [
+      {
+        src: aiDeskAssistantArchitecture,
+        alt: "StackChan, Raspberry Pi, and OpenAI system architecture",
+        caption:
+          "The ESP32-S3 handles the physical interface, the Raspberry Pi owns state and bounded tools, and cloud services provide voice and requested vision.",
+      },
+      {
+        src: aiDeskAssistantVoiceTask,
+        alt: "Using StackChan's touch interface during a voice task-memory demo",
+        caption:
+          "Push-to-talk voice interaction can create, recall, and complete tasks stored by the Raspberry Pi backend.",
+      },
+      {
+        src: aiDeskAssistantFocus,
+        alt: "AI desk assistant focus-session phone reminder demo",
+        caption:
+          "An opt-in focus session uses fresh camera checks and bounded policy before issuing a phone-use reminder.",
+      },
     ],
     repoUrl: "https://github.com/ajbull04/ECE-COMPSCI-655/tree/main/final_project",
     caseStudy: {

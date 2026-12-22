@@ -18,6 +18,7 @@ const ProjectCover = ({ project, className, loading = "lazy", videoControls = fa
         muted
         playsInline
         preload="metadata"
+        poster={project.image}
         aria-label={`${project.title} demonstration video`}
       >
         <source src={project.coverVideo} />
