@@ -7,16 +7,21 @@ const toolkit = [
     items: "Python · C / C++ · TypeScript / JavaScript · Java · SQL · Go · Bash",
   },
   {
-    label: "Applications",
-    items: "React · Next.js · React Native · Node.js · Django · FastAPI · Express",
+    label: "Full-stack & APIs",
+    items: "React · Next.js · React Native · Django · FastAPI · Node.js · REST APIs · OAuth / OIDC",
   },
   {
-    label: "Cloud, systems & data",
-    items: "AWS · Docker · Kubernetes · PostgreSQL · Prisma · pgvector · FlatBuffers · Protobuf",
+    label: "Cloud & infrastructure",
+    items:
+      "AWS (EKS, EC2, Lambda, RDS, S3, SQS, API Gateway) · Docker · Kubernetes · GitLab CI/CD · GitHub Actions · Nginx",
   },
   {
-    label: "Embedded & hardware",
-    items: "ESP-IDF · Zephyr RTOS · nRF SDK · BLE · I²C / SPI · Verilog · FPGA",
+    label: "Data & distributed systems",
+    items: "PostgreSQL · Prisma · pgvector · Vector embeddings · FlatBuffers · Protobuf · Concurrent systems",
+  },
+  {
+    label: "Embedded & robotics",
+    items: "ESP-IDF · Zephyr RTOS · nRF SDK · BLE · ROS 2 · OpenCV · I²C / SPI · Verilog · FPGA",
   },
 ];
 
