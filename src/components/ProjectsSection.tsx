@@ -13,7 +13,7 @@ const ProjectsSection = () => {
         <SectionHeading
           index="02"
           label="Built"
-          title="Things I've designed, shipped, and kept improving."
+          title="Projects"
           action={
             <Link
               to="/projects"
