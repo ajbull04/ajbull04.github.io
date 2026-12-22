@@ -1,4 +1,3 @@
-import project3 from "@/assets/project-3.jpg";
 import TryblImage from "@/assets/Trybl.png";
 import PublisherAccountingSystemImage from "@/assets/Hypothetical.png";
 import dukeHubLiteCover from "@/assets/project-media/dukehub-lite-cover.png";
@@ -19,6 +18,7 @@ import aiDeskAssistantArchitecture from "@/assets/project-media/ai-desk-assistan
 import aiDeskAssistantVoiceTask from "@/assets/project-media/ai-desk-assistant-voice-task.png";
 import aiDeskAssistantFocus from "@/assets/project-media/ai-desk-assistant-focus.png";
 import aiDeskAssistantArrival from "@/assets/project-media/ai-desk-assistant-arrival.mp4";
+import ncByTrainCover from "@/assets/project-media/nc-by-train-cover.jpg";
 import troxlerInputSpectra from "@/assets/project-media/troxler-input-spectra.png";
 import troxlerDriftAssessment from "@/assets/project-media/troxler-drift-assessment.png";
 import troxlerIntervalResults from "@/assets/project-media/troxler-interval-results.png";
@@ -776,7 +776,7 @@ const projects: Project[] = [
       "NC By Train is a route-building board game centered on collecting cards, claiming rail connections, completing hidden destinations, and competing for the longest path. Its design separates shared game models from player, referee, strategy, tournament, and observer components.",
     categories: ["Full Stack"],
     stack: ["Java", "Strategy Pattern", "JSON", "Game Development", "Computer Opponents"],
-    image: project3,
+    image: ncByTrainCover,
     role: "Game developer",
     timeline: "Completed",
     highlights: [
