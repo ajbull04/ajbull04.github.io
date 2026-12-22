@@ -12,7 +12,7 @@ const toolkit = [
   },
   {
     label: "Tools & data",
-    items: "Git · Docker · Kubernetes · Nomad · PostgreSQL · MongoDB · Prisma · Supabase · Kafka · Snowflake · Nginx · Vite",
+    items: "Git · Docker · Kubernetes · Nomad · PostgreSQL · MongoDB · Prisma · Supabase · Vercel · Nginx · Vite",
   },
   {
     label: "Close to the metal",
