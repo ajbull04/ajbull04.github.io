@@ -63,7 +63,7 @@ const ContactSection = () => (
 
       <div className="mt-24 flex flex-col items-start justify-between gap-3 border-t border-ink/20 pt-6 md:flex-row md:items-center">
         <p className="label-mono text-muted-foreground">© 2026 Aaron Bullock</p>
-        <p className="label-mono text-muted-foreground">Duke University · Software Engineering</p>
+        <p className="label-mono text-muted-foreground"></p>
       </div>
     </div>
   </section>

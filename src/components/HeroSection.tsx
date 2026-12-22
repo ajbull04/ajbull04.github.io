@@ -30,7 +30,7 @@ const HeroSection = () => {
             transition={{ duration: 0.5 }}
             className="label-mono text-muted-foreground"
           >
-            Software Engineer · Durham, NC
+            Software Engineer
           </motion.p>
 
           <h1 className="mt-5 font-display text-[3.25rem] font-extrabold leading-[0.86] tracking-[-0.03em] text-foreground sm:text-7xl lg:text-[7.5rem]">
