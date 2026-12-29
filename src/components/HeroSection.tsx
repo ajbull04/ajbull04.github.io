@@ -5,7 +5,6 @@ import { RESUME_URL } from "@/lib/links";
 const proof = [
   { label: "Now", value: "Building at Impulse Space" },
   { label: "Studying", value: "MEng Electrical & Computer Engineering, Duke '27" },
-  { label: "I build in", value: "Embedded · Backend · Distributed · Mobile · Web" },
   { label: "Shipped at", value: "Impulse Space · Persistent Systems · FAA" },
 ];
 
@@ -58,8 +57,7 @@ const HeroSection = () => {
             transition={{ duration: 0.6 }}
             className="mt-8 max-w-2xl font-display text-2xl font-bold leading-snug text-foreground sm:text-3xl"
           >
-            I build — the product you use, the services powering it, and the firmware running underneath.
-          </motion.h2>
+            I build software from firmware to full-stack applications.          </motion.h2>
 
           <motion.p
             variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0 } }}
